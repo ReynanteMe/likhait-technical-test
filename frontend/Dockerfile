@@ -1,4 +1,4 @@
-FROM node:18-alpine
+FROM node:18
 
 WORKDIR /app
 
@@ -6,7 +6,8 @@ WORKDIR /app
 COPY package*.json ./
 
 # Install dependencies
-RUN npm install
+RUN rm -rf node_modules \
+    && npm install
 
 # Copy the rest of the application
 COPY . .
@@ -15,4 +16,4 @@ COPY . .
 EXPOSE 5173
 
 # Start the development server
-CMD ["npm", "run", "dev", "--", "--host"]
+CMD ["npm", "run", "dev"]
